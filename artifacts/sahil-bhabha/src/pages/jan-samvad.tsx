@@ -3,7 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useCreateContact } from "@workspace/api-client-react";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, Send, PhoneCall, MapPin } from "lucide-react";
+import { Loader2, Send, PhoneCall, MapPin, MessageCircle } from "lucide-react";
 
 // Form Validation Schema
 const contactSchema = z.object({
@@ -71,13 +71,30 @@ export default function JanSamvad() {
             </p>
             
             <div className="space-y-6 mt-auto">
+              <a
+                href="https://wa.me/91XXXXXXXXXX?text=नमस्ते%20साहिल%20जी%2C%20मैं%20आपसे%20जुड़ना%20चाहता%20हूँ।"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-4 bg-white/10 p-4 rounded-2xl backdrop-blur-sm hover:bg-white/20 transition-all group"
+              >
+                <div className="w-12 h-12 bg-green-500/80 rounded-full flex items-center justify-center shrink-0 group-hover:bg-green-500 transition-colors">
+                  <MessageCircle className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <p className="text-sm text-white/70 font-bold uppercase tracking-wider">WhatsApp पर संपर्क करें</p>
+                  <p className="font-bold text-lg">@sahil_bhabha_bjym</p>
+                </div>
+              </a>
+
               <div className="flex items-center gap-4 bg-white/10 p-4 rounded-2xl backdrop-blur-sm">
                 <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center shrink-0">
                   <PhoneCall className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <p className="text-sm text-white/70 font-bold uppercase tracking-wider">कार्यालय</p>
-                  <p className="font-bold text-lg">+91-XXXXXXXXXX</p>
+                  <p className="text-sm text-white/70 font-bold uppercase tracking-wider">इंस्टाग्राम</p>
+                  <a href="https://instagram.com/sahil_bhabha_bjym" target="_blank" rel="noreferrer" className="font-bold text-lg hover:text-white/70 transition-colors">
+                    @sahil_bhabha_bjym
+                  </a>
                 </div>
               </div>
               

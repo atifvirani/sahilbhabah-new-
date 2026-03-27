@@ -20,7 +20,7 @@ export default function Home() {
   return (
     <div className="w-full pb-20">
       {/* HERO SECTION */}
-      <section className="relative w-full h-[85vh] min-h-[600px] flex items-center bg-foreground overflow-hidden">
+      <section className="relative w-full h-screen min-h-[600px] flex items-center bg-foreground overflow-hidden">
         {/* Background Image with Overlay */}
         <div className="absolute inset-0 z-0">
           <img 
