@@ -1,0 +1,110 @@
+our current cards 👇
+
+Keep same UI ✅
+Keep tags (कार्यक्रम / सेवा कार्य) ✅
+Keep layout ✅
+
+👉 BUT instead of static images → Instagram auto data fills them
+
+🧠 HOW WE DO THIS (SMART WAY)
+
+We will:
+
+Fetch Instagram posts
+Convert each post → your card format
+Auto-assign tag based on caption
+🔷 STEP 1 — YOUR CARD STRUCTURE (KEEP THIS)
+<div id="posts-container" class="grid grid-cols-3 gap-6"></div>
+🔷 STEP 2 — AUTO FETCH INSTAGRAM POSTS
+<script>
+const accessToken = "YOUR_INSTAGRAM_ACCESS_TOKEN";
+
+fetch(`https://graph.instagram.com/me/media?fields=id,caption,media_url,media_type,timestamp&access_token=${accessToken}`)
+  .then(res => res.json())
+  .then(data => {
+    const container = document.getElementById("posts-container");
+
+    data.data.forEach(post => {
+
+      // 🔥 AUTO TAG DETECTION
+      let tag = "सामान्य";
+      let tagColor = "gray";
+
+      if (post.caption) {
+        if (post.caption.includes("कार्यक्रम")) {
+          tag = "कार्यक्रम";
+          tagColor = "orange";
+        } 
+        else if (post.caption.includes("सेवा")) {
+          tag = "सेवा कार्य";
+          tagColor = "green";
+        } 
+        else if (post.caption.includes("अभियान")) {
+          tag = "अभियान";
+          tagColor = "blue";
+        }
+      }
+
+      // 🔥 CREATE CARD (YOUR DESIGN)
+      const card = document.createElement("div");
+      card.className = "rounded-2xl overflow-hidden shadow-lg bg-white cursor-pointer";
+
+      card.innerHTML = `
+        <div class="relative">
+          <img src="${post.media_url}" class="w-full h-64 object-cover"/>
+
+          <span class="absolute top-3 left-3 bg-${tagColor}-500 text-white px-3 py-1 rounded-full text-sm">
+            ${tag}
+          </span>
+
+          <div class="absolute bottom-0 bg-black/60 text-white p-3 text-sm w-full">
+            ${post.caption ? post.caption.substring(0, 80) + "..." : ""}
+          </div>
+        </div>
+
+        <div class="p-3 text-orange-500 font-semibold">
+          ${new Date(post.timestamp).toLocaleDateString("hi-IN")}
+        </div>
+      `;
+
+      // 🔥 CLICK → SINGLE POST PAGE
+      card.onclick = () => {
+        window.location.href = `post.html?id=${post.id}`;
+      };
+
+      container.appendChild(card);
+    });
+  });
+</script>
+🔷 STEP 3 — SINGLE POST PAGE (post.html)
+<div id="post-container"></div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const postId = params.get("id");
+
+const accessToken = "YOUR_INSTAGRAM_ACCESS_TOKEN";
+
+fetch(`https://graph.instagram.com/${postId}?fields=id,caption,media_url,timestamp&access_token=${accessToken}`)
+  .then(res => res.json())
+  .then(post => {
+    document.getElementById("post-container").innerHTML = `
+      <div class="max-w-3xl mx-auto">
+        <img src="${post.media_url}" class="w-full rounded-xl"/>
+
+        <p class="mt-4 text-lg">${post.caption}</p>
+
+        <p class="text-gray-500 mt-2">
+          ${new Date(post.timestamp).toLocaleDateString("hi-IN")}
+        </p>
+      </div>
+    `;
+  });
+</script>
+🔥 FINAL RESULT (EXACTLY WHAT YOU WANT)
+
+✔ Your SAME card design stays
+✔ Instagram posts auto-fill cards
+✔ Tags auto-assign (कार्यक्रम / सेवा / अभियान)
+✔ Click → opens full post page
+✔ No manual upload ever
