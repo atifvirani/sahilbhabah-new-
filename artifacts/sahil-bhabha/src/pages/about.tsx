@@ -2,7 +2,7 @@ import { Instagram, GraduationCap, MapPin, Award } from "lucide-react";
 
 export default function About() {
   return (
-    <div className="w-full">
+    <div className="w-full orange-warm-bg">
       {/* Header Banner */}
       <div className="bg-foreground py-20 text-center px-4">
         <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-6">परिचय</h1>
@@ -18,8 +18,8 @@ export default function About() {
             <div className="w-full md:w-2/5 shrink-0">
               <div className="rounded-2xl overflow-hidden shadow-lg sticky top-28">
                 <img 
-                  src={`${import.meta.env.BASE_URL}images/about-sahil.png`} 
-                  alt="Sahil Bhabha" 
+                  src={`${import.meta.env.BASE_URL}images/sahil-bhabha-banner.jpeg`} 
+                  alt="Sahil Bhabha with BJP Leadership" 
                   className="w-full aspect-[3/4] object-cover"
                 />
                 <div className="bg-gradient-to-r from-primary to-accent p-4 text-center text-white font-bold text-lg">
@@ -42,7 +42,7 @@ export default function About() {
                     राजनीतिक सफर
                   </h3>
                   <p className="text-muted-foreground font-medium leading-relaxed">
-                    साहिल भाभा भारतीय जनता युवा मोर्चा (BJYM) के एक सक्रिय और ऊर्जावान नेता हैं। वर्तमान में वे बिलासपुर के जिला सोशल मीडिया प्रभारी के रूप में कार्य कर रहे हैं। इससे पूर्व वे विधानसभा संयोजक और मध्य मंडल के प्रभारी जैसे महत्वपूर्ण पदों पर रह चुके हैं।
+                    साहिल भाभा भारतीय जनता युवा मोर्चा (BJYM) के एक सक्रिय और ऊर्जावान नेता हैं। वर्तमान में वे बिलासपुर के जिला सोशल मीडिया प्रभारी और विधानसभा संयोजक (Assembly Coordinator for BJP) के रूप में कार्य कर रहे हैं। वे वरिष्ठ भाजपा नेता श्री अमर अग्रवाल जी (Shri Amar Agarwal) के मार्गदर्शन में क्षेत्र के विकास के लिए समर्पित हैं।
                   </p>
                 </section>
 
@@ -52,7 +52,7 @@ export default function About() {
                     सामाजिक पहल
                   </h3>
                   <p className="text-muted-foreground font-medium leading-relaxed">
-                    "युवा जोहार" जैसे अभियानों के माध्यम से साहिल ने क्षेत्र के युवाओं को संगठित किया है। वे डिजिटल एक्टिविज़्म का उपयोग करते हुए 'सुशासन' के संदेश को जन-जन तक पहुँचा रहे हैं। इसके साथ ही गरीब और असहाय बच्चों की शिक्षा के लिए भी वे निरंतर प्रयास कर रहे हैं।
+                    "युवा जोहार" जैसे अभियानों के माध्यम से साहिल ने क्षेत्र के युवाओं को संगठित किया है। वे डिजिटल एक्टिविज़्म का उपयोग करते हुए 'सुशासन' के संदेश को जन-जन तक पहुँचा रहे हैं। इसके साथ ही गरीब और असहाय बच्चों की शिक्षा (School supply distributions) और स्थानीय खेलों (Local sports support) के लिए भी वे निरंतर प्रयास कर रहे हैं।
                   </p>
                 </section>
 

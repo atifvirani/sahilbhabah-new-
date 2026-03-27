@@ -1,13 +1,106 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi" style="background:hsl(40,30%,99%)">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Sahil Bhabha - BJP Youth Leader</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+    <!-- Pre-paint background to avoid white-flash on refresh -->
+    <style>
+      html, body, #root {
+        background: hsl(40,30%,99%);
+        margin: 0;
+        padding: 0;
+      }
+      /* Delay spinner so it only shows for slow loads */
+      .page-loader {
+        opacity: 0;
+        animation: loaderReveal 0.15s ease 350ms forwards;
+      }
+      @keyframes loaderReveal { to { opacity: 1; } }
+    </style>
+
+    <!-- Primary SEO -->
+    <title>Sahil Bhabha | Youth Leader & Social Media In-charge, BJYM Bilaspur</title>
+    <meta name="description" content="Official website of Sahil Bhabha, Assembly Coordinator for BJP and District Social Media In-charge of BJYM Bilaspur, Chhattisgarh. Stay updated on his political journey and social initiatives." />
+    <meta name="keywords" content="Sahil Bhabha, Sahil Bhabha Bilaspur, Sahil Bhabha BJP, BJYM Bilaspur Social Media In-charge, Youth Leader Bilaspur, BJP Chhattisgarh Social Media, Sahil Bhabha Political Organizer, Sahil Bhabha BJYM, Bilaspur Chhattisgarh BJP Leaders, BJP Bilaspur Vidhansabha" />
+    <meta name="author" content="Sahil Bhabha" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sahilbhabhabjp.in/" />
+    <meta property="og:title" content="Sahil Bhabha | Youth Leader & Social Media In-charge, BJYM Bilaspur" />
+    <meta property="og:description" content="Official website of Sahil Bhabha, Assembly Coordinator for BJP and District Social Media In-charge of BJYM Bilaspur, Chhattisgarh." />
+    <meta property="og:image" content="/images/sahil-bhabha-hero.png" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content="Sahil Bhabha" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@BhabhaSahil" />
+    <meta name="twitter:title" content="Sahil Bhabha | Youth Leader & Social Media In-charge, BJYM Bilaspur" />
+    <meta name="twitter:description" content="Official website of Sahil Bhabha, Assembly Coordinator for BJP and District Social Media In-charge of BJYM Bilaspur, Chhattisgarh." />
+    <meta name="twitter:image" content="/images/sahil-bhabha-hero.png" />
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "name": "Sahil Bhabha",
+          "jobTitle": "BJYM District Social Media In-charge & BJP Assembly Coordinator",
+          "url": "https://sahilbhabhabjp.in",
+          "image": "https://sahilbhabhabjp.in/images/sahil-bhabha-hero.png",
+          "email": "sahilbhabha@gmail.com",
+          "sameAs": [
+            "https://www.facebook.com/sahilbhabha",
+            "https://www.instagram.com/sahilbhabha",
+            "https://twitter.com/sahil_bhabha"
+          ],
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Bilaspur",
+            "addressRegion": "Chhattisgarh",
+            "addressCountry": "IN"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "CMD College, Bilaspur"
+          }
+        },
+        {
+          "@type": "LocalBusiness",
+          "name": "BJYM Bilaspur Office",
+          "url": "https://sahilbhabhabjp.in",
+          "location": {
+            "@type": "Place",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Bilaspur",
+              "addressRegion": "Chhattisgarh",
+              "addressCountry": "IN"
+            }
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/images/sahil-bhabha-hero.png" />
+    <link rel="apple-touch-icon" href="/images/sahil-bhabha-hero.png" />
+
+    <!-- Fonts - using display=swap for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Theme color for mobile -->
+    <meta name="theme-color" content="#f97316" />
   </head>
   <body>
     <div id="root"></div>

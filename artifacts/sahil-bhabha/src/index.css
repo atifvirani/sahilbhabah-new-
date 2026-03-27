@@ -70,6 +70,27 @@
 
   body {
     @apply font-sans antialiased bg-background text-foreground selection:bg-primary/20 selection:text-primary;
+    position: relative;
+  }
+
+  /* Global animated saffron gradient — sits behind everything */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 60% at 15% 20%, hsla(25, 95%, 60%, 0.09) 0%, transparent 65%),
+      radial-gradient(ellipse 70% 50% at 85% 80%, hsla(30, 90%, 55%, 0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 50% 50%, hsla(35, 80%, 97%, 0.6)  0%, transparent 80%);
+    animation: ambientDrift 18s ease-in-out infinite alternate;
+  }
+
+  /* Every page's root sits above the pseudo-element */
+  #root {
+    position: relative;
+    z-index: 1;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -90,4 +111,180 @@
 ::selection {
   background-color: hsl(var(--primary) / 0.2);
   color: hsl(var(--primary));
+}
+
+/* =============================================
+   WARM ORANGE PAGE BACKGROUND
+   – Applied to every page's white outer wrapper
+   ============================================= */
+
+@keyframes warmShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Main reusable orange-tinted page bg */
+.orange-warm-bg {
+  background: linear-gradient(
+    135deg,
+    hsl(40, 100%, 98%)  0%,
+    hsl(25, 95%, 96%)   25%,
+    hsl(40, 80%, 99%)   50%,
+    hsl(30, 90%, 96%)   75%,
+    hsl(40, 100%, 98%)  100%
+  );
+  background-size: 300% 300%;
+  animation: warmShift 16s ease-in-out infinite;
+}
+
+/* Slightly stronger for section-level white blocks */
+.orange-warm-section {
+  background: linear-gradient(
+    160deg,
+    hsl(40, 100%, 98%)  0%,
+    hsl(26, 90%, 95%)   40%,
+    hsl(38, 85%, 97%)   70%,
+    hsl(40, 100%, 98%)  100%
+  );
+}
+
+
+
+/* =============================================
+   PREMIUM ANIMATIONS
+   ============================================= */
+
+/* 0. AMBIENT SAFFRON GRADIENT DRIFT (Global Background) */
+@keyframes ambientDrift {
+  0% {
+    background:
+      radial-gradient(ellipse 80% 60% at 15% 20%, hsla(25, 95%, 60%, 0.09) 0%, transparent 65%),
+      radial-gradient(ellipse 70% 50% at 85% 80%, hsla(30, 90%, 55%, 0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 50% 50%, hsla(35, 80%, 97%, 0.6)  0%, transparent 80%);
+  }
+  33% {
+    background:
+      radial-gradient(ellipse 75% 65% at 25% 60%, hsla(25, 95%, 60%, 0.08) 0%, transparent 65%),
+      radial-gradient(ellipse 80% 55% at 75% 25%, hsla(20, 85%, 58%, 0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 75% at 60% 40%, hsla(35, 80%, 97%, 0.6)  0%, transparent 80%);
+  }
+  67% {
+    background:
+      radial-gradient(ellipse 85% 55% at 70% 15%, hsla(28, 90%, 62%, 0.07) 0%, transparent 65%),
+      radial-gradient(ellipse 65% 60% at 20% 75%, hsla(32, 88%, 56%, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 55% 85% at 45% 60%, hsla(35, 80%, 97%, 0.6)  0%, transparent 80%);
+  }
+  100% {
+    background:
+      radial-gradient(ellipse 80% 60% at 15% 20%, hsla(25, 95%, 60%, 0.09) 0%, transparent 65%),
+      radial-gradient(ellipse 70% 50% at 85% 80%, hsla(30, 90%, 55%, 0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 50% 50%, hsla(35, 80%, 97%, 0.6)  0%, transparent 80%);
+  }
+}
+
+/* 1. PAGE FADE-IN TRANSITION */
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: pageFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 2. HERO IMAGE FLOAT + ZOOM */
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0px) scale(1.10); }
+  50%       { transform: translateY(-14px) scale(1.145); }
+}
+.hero-float {
+  animation: heroFloat 7s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* 3. TYPEWRITER CURSOR BLINK */
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.typewriter-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.85em;
+  background: hsl(var(--primary));
+  margin-left: 4px;
+  vertical-align: middle;
+  border-radius: 2px;
+  animation: cursorBlink 0.75s step-end infinite;
+}
+
+/* 4. SCROLL REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* 5. LIVE INDICATOR PULSE */
+@keyframes livePulse {
+  0%, 100% { transform: scale(1);   opacity: 1; }
+  50%       { transform: scale(1.7); opacity: 0.4; }
+}
+.live-dot {
+  animation: livePulse 1.4s ease-in-out infinite;
+}
+
+/* 6. CARD HOVER LIFT */
+.card-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform;
+}
+.card-lift:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 48px -8px hsl(var(--primary) / 0.18), 0 8px 16px -4px hsl(0 0% 0% / 0.12);
+}
+
+/* 7. BUTTON GLOW + PRESS */
+.btn-glow {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-glow:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 4px hsl(var(--primary) / 0.25), 0 8px 24px hsl(var(--primary) / 0.35);
+}
+.btn-glow:active {
+  transform: scale(0.97);
+  box-shadow: 0 0 0 2px hsl(var(--primary) / 0.15);
+}
+
+/* 8. AUTO-SCROLL CAROUSEL */
+@keyframes scrollLeft {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.carousel-track {
+  display: flex;
+  gap: 1.5rem;
+  animation: scrollLeft 28s linear infinite;
+  will-change: transform;
+  width: max-content;
+}
+.carousel-track:hover {
+  animation-play-state: paused;
+}
+.carousel-viewport {
+  overflow: hidden;
+  width: 100%;
+  cursor: grab;
+}
+.carousel-viewport:active {
+  cursor: grabbing;
 }

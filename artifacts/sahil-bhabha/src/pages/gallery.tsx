@@ -14,7 +14,7 @@ const FILTERS: { id: GetPostsCategory; label: string }[] = [
   { id: "campaign", label: "अभियान" },
 ];
 
-const ASPECT_CYCLE = ["aspect-[3/4]", "aspect-[4/3]", "aspect-square", "aspect-[3/4]", "aspect-[16/9]", "aspect-square"];
+// Real masonry layout lets images keep their intrinsic height
 
 export default function Gallery() {
   const [activeFilter, setActiveFilter] = useState<GetPostsCategory>("all");
@@ -23,7 +23,8 @@ export default function Gallery() {
   const { posts, isLoading } = useFilteredPosts({ category: activeFilter });
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+    <div className="min-h-screen orange-warm-bg">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 page-enter">
       {/* Header */}
       <div className="mb-12 text-center">
         <h1 className="text-4xl md:text-5xl font-extrabold text-foreground mb-4">गैलरी</h1>
@@ -35,7 +36,7 @@ export default function Gallery() {
               key={filter.id}
               onClick={() => setActiveFilter(filter.id)}
               className={cn(
-                "px-6 py-2.5 rounded-full font-bold text-sm transition-all duration-200",
+                "btn-glow px-6 py-2.5 rounded-full font-bold text-sm transition-all duration-200",
                 activeFilter === filter.id
                   ? "bg-primary text-white shadow-lg shadow-primary/30 scale-105"
                   : "bg-white border-2 border-border text-muted-foreground hover:border-primary hover:text-primary"
@@ -52,7 +53,7 @@ export default function Gallery() {
           {[...Array(9)].map((_, i) => (
             <div
               key={i}
-              className={`bg-muted animate-pulse rounded-2xl w-full break-inside-avoid ${ASPECT_CYCLE[i % ASPECT_CYCLE.length]}`}
+              className={`bg-muted animate-pulse rounded-2xl w-full break-inside-avoid aspect-[3/4]`}
             />
           ))}
         </div>
@@ -69,11 +70,11 @@ export default function Gallery() {
                 className="break-inside-avoid relative group rounded-2xl overflow-hidden cursor-pointer shadow-md hover:shadow-2xl hover:shadow-primary/10 transition-all duration-300"
                 onClick={() => setSelectedPost(post)}
               >
-                <div className={`w-full ${ASPECT_CYCLE[i % ASPECT_CYCLE.length]} overflow-hidden`}>
+                <div className={`w-full overflow-hidden rounded-2xl`}>
                   <img
                     src={post.imageUrl}
                     alt={post.caption || "Gallery item"}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    className="w-full h-auto object-cover group-hover:scale-110 transition-transform duration-500 rounded-2xl"
                     loading="lazy"
                   />
                 </div>
@@ -107,6 +108,7 @@ export default function Gallery() {
           <PostModal post={selectedPost} onClose={() => setSelectedPost(null)} />
         )}
       </AnimatePresence>
+    </div>
     </div>
   );
 }

@@ -137,9 +137,16 @@ export function PostModal({ post, onClose }: PostModalProps) {
 
             {/* Share buttons */}
             <div>
-              <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-3 flex items-center gap-2">
-                <Share2 className="w-3.5 h-3.5" /> शेयर करें
-              </p>
+              <div className="flex items-center justify-between mb-3">
+                <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-2">
+                  <Share2 className="w-3.5 h-3.5" /> शेयर करें
+                </p>
+                {(post as any).link && (
+                  <a href={(post as any).link} target="_blank" rel="noreferrer" className="text-xs font-bold text-primary hover:text-primary/80 flex items-center gap-1">
+                    <Instagram className="w-3.5 h-3.5" /> मूल पोस्ट देखें
+                  </a>
+                )}
+              </div>
               <div className="grid grid-cols-2 gap-2">
                 {shareLinks.map(link => (
                   <a

@@ -22,7 +22,8 @@ export default function Updates() {
   const { posts, isLoading } = useFilteredPosts({ category: activeFilter });
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+    <div className="min-h-screen orange-warm-bg">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 page-enter">
       <div className="mb-12">
         <h1 className="text-4xl md:text-5xl font-extrabold text-foreground mb-4">ताज़ा अपडेट्स</h1>
         <div className="w-20 h-1.5 bg-primary rounded-full mb-8" />
@@ -34,7 +35,7 @@ export default function Updates() {
               key={filter.id}
               onClick={() => setActiveFilter(filter.id)}
               className={cn(
-                "px-5 py-2 rounded-full font-bold text-sm transition-all",
+                "btn-glow px-5 py-2 rounded-full font-bold text-sm transition-all",
                 activeFilter === filter.id
                   ? "bg-primary text-white shadow-md shadow-primary/30"
                   : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
@@ -66,6 +67,7 @@ export default function Updates() {
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.2 }}
                 key={post.id}
+                className="card-lift"
               >
                 <PostCard post={post} onClick={() => setSelectedPost(post)} />
               </motion.div>
@@ -81,6 +83,7 @@ export default function Updates() {
           <PostModal post={selectedPost} onClose={() => setSelectedPost(null)} />
         )}
       </AnimatePresence>
+    </div>
     </div>
   );
 }

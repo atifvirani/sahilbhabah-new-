@@ -13,7 +13,8 @@ export default function Events() {
   const { posts, isLoading } = useFilteredPosts({ category: "events" });
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+    <div className="min-h-screen orange-warm-bg">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 page-enter">
       <div className="mb-12">
         <h1 className="text-4xl md:text-5xl font-extrabold text-foreground mb-4">कार्यक्रम</h1>
         <div className="w-20 h-1.5 bg-primary rounded-full mb-6" />
@@ -37,6 +38,7 @@ export default function Events() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.1 }}
                 key={post.id}
+                className="card-lift"
               >
                 <EventCard post={post} onClick={() => setSelectedPost(post)} />
               </motion.div>
@@ -52,6 +54,7 @@ export default function Events() {
           <PostModal post={selectedPost} onClose={() => setSelectedPost(null)} />
         )}
       </AnimatePresence>
+    </div>
     </div>
   );
 }

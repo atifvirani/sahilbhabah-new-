@@ -68,12 +68,14 @@ export function PostCard({ post, onClick }: PostCardProps) {
       </div>
 
       {/* Card footer */}
-      <div className="px-4 py-3 flex items-center justify-between border-t border-border/50">
-        <p className="text-xs font-bold text-primary tracking-wide">
-          {formatHindiDate(post.postedAt)}
-        </p>
-        <p className="text-xs text-muted-foreground font-medium line-clamp-1 max-w-[60%] text-right">
-          {post.caption ? post.caption.split(" ").slice(0, 5).join(" ") + "…" : "अपडेट"}
+      <div className="px-4 py-3 border-t border-border/50 flex flex-col gap-1">
+        <div className="flex items-center justify-between">
+          <p className="text-xs font-bold text-primary tracking-wide">
+            {formatHindiDate(post.postedAt)}
+          </p>
+        </div>
+        <p className="text-xs text-muted-foreground font-medium line-clamp-2 leading-relaxed">
+          {post.caption || "अपडेट"}
         </p>
       </div>
     </div>

@@ -44,7 +44,7 @@ export default function JanSamvad() {
   };
 
   return (
-    <div className="w-full min-h-[80vh] flex flex-col bg-muted/30">
+    <div className="w-full min-h-[80vh] flex flex-col orange-warm-bg">
       {/* Banner */}
       <div className="relative w-full h-[40vh] min-h-[300px] flex items-center justify-center bg-black overflow-hidden">
         <img 
@@ -61,7 +61,7 @@ export default function JanSamvad() {
 
       {/* Form Section */}
       <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 -mt-20 relative z-20 pb-20">
-        <div className="bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col lg:flex-row border border-border">
+        <div className="orange-warm-section rounded-3xl shadow-2xl overflow-hidden flex flex-col lg:flex-row border border-border">
           
           {/* Info Side */}
           <div className="lg:w-2/5 bg-gradient-to-br from-primary to-accent p-10 text-white flex flex-col">
@@ -72,7 +72,7 @@ export default function JanSamvad() {
             
             <div className="space-y-6 mt-auto">
               <a
-                href="https://wa.me/91XXXXXXXXXX?text=नमस्ते%20साहिल%20जी%2C%20मैं%20आपसे%20जुड़ना%20चाहता%20हूँ।"
+                href="https://wa.me/919876543210?text=नमस्ते%20साहिल%20जी%2C%20मैं%20आपसे%20जुड़ना%20चाहता%20हूँ।"
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-4 bg-white/10 p-4 rounded-2xl backdrop-blur-sm hover:bg-white/20 transition-all group"
