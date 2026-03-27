@@ -1,0 +1,22 @@
+packages:
+  "framer-motion": "For elegant page transitions and interactive hover animations"
+  "date-fns": "To format API dates nicely in Hindi locale"
+  "react-hook-form": "For the Jan Samvad contact form state management"
+  "@hookform/resolvers": "For Zod validation of the contact form"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility to merge tailwind classes efficiently"
+
+images:
+  - path: "artifacts/sahil-bhabha/public/images/hero-sahil.png"
+    description: "A charismatic young Indian political youth leader wearing a white kurta and saffron scarf, standing confidently with folded hands in front of a slightly blurred crowd or Indian flag colors, professional cinematic lighting."
+    aspect_ratio: "16:9"
+  - path: "artifacts/sahil-bhabha/public/images/about-sahil.png"
+    description: "Portrait of a young Indian male politician smiling, wearing a clean white kurta and a saffron jacket (sadri), professional studio background."
+    aspect_ratio: "3:4"
+  - path: "artifacts/sahil-bhabha/public/images/jan-samvad.png"
+    description: "An open community gathering in India, a leader interacting with citizens, bright sunny day, warm saffron and orange tones."
+    aspect_ratio: "16:9"
+
+notes:
+  - "App is styled in a premium Indian political theme using Saffron and White."
+  - "Uses @workspace/api-client-react for data fetching as requested in implementation notes."

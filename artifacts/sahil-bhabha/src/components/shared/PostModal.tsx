@@ -1,0 +1,102 @@
+import { X, Heart, Share2, Instagram } from "lucide-react";
+import type { Post } from "@workspace/api-client-react";
+import { formatHindiDate } from "@/lib/utils";
+import { motion } from "framer-motion";
+import { useEffect } from "react";
+
+interface PostModalProps {
+  post: Post;
+  onClose: () => void;
+}
+
+export function PostModal({ post, onClose }: PostModalProps) {
+  // Prevent body scroll when modal is open
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, []);
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 md:p-12">
+      <motion.div 
+        initial={{ opacity: 0 }} 
+        animate={{ opacity: 1 }} 
+        exit={{ opacity: 0 }}
+        onClick={onClose}
+        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+      />
+      
+      <motion.div 
+        initial={{ opacity: 0, scale: 0.95, y: 20 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.95, y: 20 }}
+        className="relative bg-white rounded-3xl overflow-hidden shadow-2xl w-full max-w-5xl flex flex-col md:flex-row max-h-[90vh]"
+      >
+        <button 
+          onClick={onClose}
+          className="absolute top-4 right-4 z-10 w-10 h-10 bg-black/20 hover:bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center text-white transition-colors"
+        >
+          <X className="w-5 h-5" />
+        </button>
+
+        {/* Media Side */}
+        <div className="w-full md:w-3/5 bg-black flex items-center justify-center relative min-h-[40vh] md:min-h-0">
+          <img 
+            src={post.imageUrl} 
+            alt={post.caption || "Post view"} 
+            className="w-full h-full object-contain max-h-[60vh] md:max-h-full"
+          />
+          {post.mediaType === "video" && (
+            <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full">
+              वीडियो
+            </div>
+          )}
+        </div>
+
+        {/* Content Side */}
+        <div className="w-full md:w-2/5 flex flex-col bg-white h-full max-h-[50vh] md:max-h-none overflow-y-auto">
+          {/* Header */}
+          <div className="p-6 border-b border-border flex items-center gap-4 shrink-0">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-accent p-0.5 shrink-0">
+              <div className="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
+                <span className="text-primary font-bold">SB</span>
+              </div>
+            </div>
+            <div>
+              <h3 className="font-bold text-foreground">साहिल भाभा</h3>
+              <p className="text-sm text-muted-foreground font-medium flex items-center gap-1">
+                <Instagram className="w-3.5 h-3.5" />
+                @sahil_bhabha_bjym
+              </p>
+            </div>
+          </div>
+
+          {/* Caption */}
+          <div className="p-6 flex-1 overflow-y-auto whitespace-pre-wrap text-foreground/80 font-medium leading-relaxed">
+            {post.caption || "कोई कैप्शन नहीं।"}
+          </div>
+
+          {/* Footer / Actions */}
+          <div className="p-6 border-t border-border bg-gray-50 shrink-0">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-4">
+                <button className="flex items-center gap-2 text-foreground/70 hover:text-red-500 transition-colors">
+                  <Heart className="w-6 h-6" />
+                  <span className="font-bold">{post.likes?.toLocaleString() || "0"}</span>
+                </button>
+                <button className="flex items-center gap-2 text-foreground/70 hover:text-primary transition-colors">
+                  <Share2 className="w-6 h-6" />
+                </button>
+              </div>
+            </div>
+            <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+              {formatHindiDate(post.postedAt)}
+            </p>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  );
+}

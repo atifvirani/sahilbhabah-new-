@@ -1,0 +1,88 @@
+import { Link } from "wouter";
+import { Facebook, Instagram, Twitter, Mail, MapPin } from "lucide-react";
+
+export function Footer() {
+  return (
+    <footer className="bg-foreground text-white border-t-4 border-primary pt-16 pb-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-24 mb-12">
+          {/* Brand */}
+          <div className="space-y-4">
+            <Link href="/" className="flex items-center gap-2">
+              <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shadow-lg">
+                <span className="text-white font-bold text-xl leading-none">S</span>
+              </div>
+              <span className="font-extrabold text-2xl tracking-tight text-white">
+                साहिल <span className="text-primary">भाभा</span>
+              </span>
+            </Link>
+            <p className="text-white/60 font-medium text-sm leading-relaxed max-w-xs">
+              BJYM जिला सोशल मीडिया प्रभारी, बिलासपुर। युवा नेतृत्व और नई सोच के साथ छत्तीसगढ़ के विकास के लिए समर्पित।
+            </p>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h3 className="text-lg font-bold mb-6 text-white">महत्वपूर्ण लिंक</h3>
+            <ul className="space-y-3">
+              {[
+                { label: "होम", href: "/" },
+                { label: "ताज़ा अपडेट्स", href: "/updates" },
+                { label: "गैलरी", href: "/gallery" },
+                { label: "कार्यक्रम", href: "/events" },
+                { label: "परिचय", href: "/about" },
+              ].map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-white/70 hover:text-primary transition-colors font-medium flex items-center gap-2"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary/50" />
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h3 className="text-lg font-bold mb-6 text-white">संपर्क करें</h3>
+            <ul className="space-y-4">
+              <li className="flex items-start gap-3 text-white/70">
+                <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                <span className="font-medium text-sm">बिलासपुर, छत्तीसगढ़, भारत</span>
+              </li>
+              <li className="flex items-center gap-3 text-white/70">
+                <Mail className="w-5 h-5 text-primary shrink-0" />
+                <span className="font-medium text-sm">contact@sahilbhabha.in</span>
+              </li>
+            </ul>
+            <div className="flex items-center gap-4 mt-8">
+              <a href="https://instagram.com/sahil_bhabha_bjym" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:-translate-y-1 transition-all text-white">
+                <Instagram className="w-5 h-5" />
+              </a>
+              <a href="https://facebook.com/sahilbhabhabjym" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:-translate-y-1 transition-all text-white">
+                <Facebook className="w-5 h-5" />
+              </a>
+              <a href="https://twitter.com/BhabhaSahil" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:-translate-y-1 transition-all text-white">
+                <Twitter className="w-5 h-5" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-white/50 text-sm font-medium text-center md:text-left">
+            © {new Date().getFullYear()} साहिल भाभा. सभी अधिकार सुरक्षित।
+          </p>
+          <div className="flex gap-4 text-sm text-white/50 font-medium">
+            <span>युवा जोहार</span>
+            <span>•</span>
+            <span>छत्तीसगढ़</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
