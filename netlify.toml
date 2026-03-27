@@ -1,0 +1,4 @@
+[build]
+  base = "artifacts/sahil-bhabha"
+  command = "pnpm build"
+  publish = "dist"
